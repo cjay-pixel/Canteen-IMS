@@ -1,72 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Stock Entry</title>
-</head>
-<body>
-    <h1>Add Stock Entry</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('products.index') }}">View Products</a> |
-    <a href="{{ route('suppliers.index') }}">View Suppliers</a>
+@section('content')
+    <div class="mb-4">
+        <h1 class="page-title mb-1">Add Stock Entry</h1>
+        <p class="text-muted mb-0">Record a new delivery and update product stock automatically.</p>
+    </div>
 
-    <hr>
+    <div class="card p-4">
+        <form action="{{ route('stock_entries.store') }}" method="POST">
+            @csrf
 
-    @if(session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
+            <div class="mb-3">
+                <label class="form-label">Product</label>
+                <select name="product_id" class="form-select">
+                    <option value="">Select Product</option>
+                    @foreach($products as $product)
+                        <option value="{{ $product->id }}" {{ old('product_id') == $product->id ? 'selected' : '' }}>
+                            {{ $product->product_name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-    @if($errors->any())
-        <ul style="color: red;">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+            <div class="mb-3">
+                <label class="form-label">Supplier</label>
+                <select name="supplier_id" class="form-select">
+                    <option value="">Select Supplier</option>
+                    @foreach($suppliers as $supplier)
+                        <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
+                            {{ $supplier->supplier_name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-    <form action="{{ route('stock_entries.store') }}" method="POST">
-        @csrf
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" name="quantity" min="1" class="form-control" value="{{ old('quantity') }}">
+            </div>
 
-        <div>
-            <label for="product_id">Product:</label>
-            <select name="product_id" id="product_id">
-                <option value="">Select Product</option>
-                @foreach($products as $product)
-                    <option value="{{ $product->id }}">{{ $product->product_name }}</option>
-                @endforeach
-            </select>
-        </div>
+            <div class="mb-3">
+                <label class="form-label">Delivery Reference</label>
+                <input type="text" name="delivery_reference" class="form-control" value="{{ old('delivery_reference') }}">
+            </div>
 
-        <br>
-
-        <div>
-            <label for="supplier_id">Supplier:</label>
-            <select name="supplier_id" id="supplier_id">
-                <option value="">Select Supplier</option>
-                @foreach($suppliers as $supplier)
-                    <option value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
-                @endforeach
-            </select>
-        </div>
-
-        <br>
-
-        <div>
-            <label for="quantity">Quantity:</label>
-            <input type="number" name="quantity" id="quantity" min="1">
-        </div>
-
-        <br>
-
-        <div>
-            <label for="delivery_reference">Delivery Reference:</label>
-            <input type="text" name="delivery_reference" id="delivery_reference">
-        </div>
-
-        <br>
-
-        <button type="submit">Save Stock Entry</button>
-    </form>
-</body>
-</html>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">Save Stock Entry</button>
+                <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+@endsection

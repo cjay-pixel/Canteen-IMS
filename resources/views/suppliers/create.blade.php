@@ -1,57 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Supplier</title>
-</head>
-<body>
-    <h1>Create Supplier</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('suppliers.index') }}">Back to Suppliers</a>
+@section('content')
+    <div class="mb-4">
+        <h1 class="page-title mb-1">Create Supplier</h1>
+        <p class="text-muted mb-0">Add a new supplier to the system.</p>
+    </div>
 
-    <hr>
+    <div class="card p-4">
+        <form action="{{ route('suppliers.store') }}" method="POST">
+            @csrf
 
-    @if($errors->any())
-        <ul style="color:red;">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+            <div class="mb-3">
+                <label class="form-label">Supplier Code</label>
+                <input type="text" name="supplier_code" class="form-control" value="{{ old('supplier_code') }}">
+            </div>
 
-    <form action="{{ route('suppliers.store') }}" method="POST">
-        @csrf
+            <div class="mb-3">
+                <label class="form-label">Supplier Name</label>
+                <input type="text" name="supplier_name" class="form-control" value="{{ old('supplier_name') }}">
+            </div>
 
-        <div>
-            <label>Supplier Code:</label>
-            <input type="text" name="supplier_code">
-        </div>
+            <div class="mb-3">
+                <label class="form-label">Contact Email</label>
+                <input type="email" name="contact_email" class="form-control" value="{{ old('contact_email') }}">
+            </div>
 
-        <br>
+            <div class="mb-3">
+                <label class="form-label">Contact Number</label>
+                <input type="text" name="contact_number" class="form-control" value="{{ old('contact_number') }}">
+            </div>
 
-        <div>
-            <label>Supplier Name:</label>
-            <input type="text" name="supplier_name">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Contact Email:</label>
-            <input type="email" name="contact_email">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Contact Number:</label>
-            <input type="text" name="contact_number">
-        </div>
-
-        <br>
-
-        <button type="submit">Save Supplier</button>
-    </form>
-</body>
-</html>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Save Supplier</button>
+                <a href="{{ route('suppliers.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+@endsection

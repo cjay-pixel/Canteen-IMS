@@ -1,50 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Product</title>
-</head>
-<body>
-    <h1>Create Product</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('products.index') }}">Back to Products</a>
+@section('content')
+    <div class="mb-4">
+        <h1 class="page-title mb-1">Create Product</h1>
+        <p class="text-muted mb-0">Add a new product to the canteen inventory.</p>
+    </div>
 
-    <hr>
+    <div class="card p-4">
+        <form action="{{ route('products.store') }}" method="POST">
+            @csrf
 
-    @if($errors->any())
-        <ul style="color:red;">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+            <div class="mb-3">
+                <label class="form-label">Product Code</label>
+                <input type="text" name="product_code" class="form-control" value="{{ old('product_code') }}">
+            </div>
 
-    <form action="{{ route('products.store') }}" method="POST">
-        @csrf
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input type="text" name="product_name" class="form-control" value="{{ old('product_name') }}">
+            </div>
 
-        <div>
-            <label>Product Code:</label>
-            <input type="text" name="product_code">
-        </div>
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" step="0.01" name="price" class="form-control" value="{{ old('price') }}">
+            </div>
 
-        <br>
-
-        <div>
-            <label>Product Name:</label>
-            <input type="text" name="product_name">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Price:</label>
-            <input type="number" step="0.01" name="price">
-        </div>
-
-        <br>
-
-        <button type="submit">Save Product</button>
-    </form>
-</body>
-</html>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save Product</button>
+                <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+@endsection
